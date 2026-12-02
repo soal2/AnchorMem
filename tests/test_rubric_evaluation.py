@@ -50,11 +50,14 @@ def _run_rubric_evaluation(tmp_path, monkeypatch, dataset, answer, rubrics, verd
     judge_calls = []
 
     class FakeLLM:
-        def __init__(self, model_config):
+        def __init__(self, model_config, telemetry=None):
             self.name = model_config.name
 
         def complete(self, system, prompt, json_response=True):
             if self.name == "test-answer":
+                assert "project requirement takes precedence" in system
+                assert '"topic": "preferences"' in prompt
+                assert '"scope": "global"' in prompt
                 answer_calls.append((system, prompt, json_response))
                 clock["seconds"] += 2.0
                 assert json_response is False
@@ -73,10 +76,10 @@ def _run_rubric_evaluation(tmp_path, monkeypatch, dataset, answer, rubrics, verd
             pass
 
         def search(self, request):
-            return SearchResponse(data=[Evidence(id="e1", content="Retrieved context only.", score=1.0)])
+            return SearchResponse(data=[Evidence(id="e1", content="Retrieved context only.", score=1.0, topic="preferences", scope="global")])
 
     monkeypatch.setattr(evaluation, "OpenAILLM", FakeLLM)
-    monkeypatch.setattr(evaluation, "OpenAIEmbedder", lambda config: object())
+    monkeypatch.setattr(evaluation, "OpenAIEmbedder", lambda config, telemetry=None: object())
     monkeypatch.setattr(evaluation, "MemoryEngine", FakeEngine)
     run_dir = evaluation.evaluate(config, config_path)
     return run_dir, example, answer_calls, judge_calls

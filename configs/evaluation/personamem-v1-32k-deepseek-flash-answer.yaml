@@ -1,0 +1,12 @@
+# Official PersonaMem v1 32k retrieval-based answer route for week1_runner.
+dataset: personamem-v1-32k
+answer:
+  name: deepseek-flash
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.0
+  max_output_tokens: 512
+  timeout_seconds: 120.0
+  retries: 2
+  thinking:
+    type: disabled

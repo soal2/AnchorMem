@@ -1,0 +1,12 @@
+{
+  "repository": "bowen-upenn/PersonaMem-v1",
+  "revision": "a8076d5608c93ba2a28983cd78aa99b01a163ae7",
+  "files": {
+    "questions_32k.csv": "cccd34cf53e0bc4d9536c04cff5ca045156d9a4e227e83327112482840bbc93c",
+    "shared_contexts_32k.jsonl": "217247ebfec9e8442fc53570c795ab69f21aad08745f7de78d9beab51b122d4a"
+  },
+  "splits": {
+    "persona-2": {"id": "personamem-v1-32k-persona-2-pilot", "questions": 28, "snapshots": 8, "contexts": 1},
+    "full": {"id": "personamem-v1-32k-full", "questions": 589, "snapshots": 222, "contexts": 37}
+  }
+}
